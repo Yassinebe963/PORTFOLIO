@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille — Yassine Benzhra</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .veille-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 14px;
+    }
+    .veille-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .veille-card h3 { font-size: 15px; font-weight: 500; color: #1a3a5c; margin-bottom: 3px; }
+    .veille-meta { font-size: 12px; color: #a0a0a0; }
+    .veille-card p { font-size: 14px; color: #6b6b6b; line-height: 1.65; margin-bottom: 8px; }
+    .justif {
+      font-size: 13px; color: #a0a0a0; font-style: italic;
+      border-left: 2px solid rgba(0,0,0,0.08);
+      padding-left: 10px; margin-top: 8px;
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filter-btn {
+      padding: 6px 16px; font-size: 13px;
+      border: 1px solid rgba(0,0,0,0.1); border-radius: 20px;
+      background: transparent; color: #6b6b6b; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: all 0.15s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: #E6F1FB; color: #1a3a5c; border-color: #E6F1FB; }
+    .theme-badge {
+      display: inline-block;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+      white-space: nowrap;
+      margin-bottom: 6px;
+    }
+    .theme-sport { background: #EAF3DE; color: #27500A; }
+    .theme-gaming { background: #E6F1FB; color: #1a3a5c; }
+    .theme-section-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a0a0a0;
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .theme-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(0,0,0,0.07);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html" style="display:flex;align-items:center;gap:10px;">
+    <img src="photo.jpg" alt="Yassine Benzhra" class="nav-avatar" />
+    Yassine Benzhra
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="entreprise.html">Entreprise</a></li>
+    <li><a href="realisations.html">Réalisations</a></li>
+    <li><a href="veille.html" class="active">Veille</a></li>
+    <li><a href="bilan.html">Bilan</a></li>
+  </ul>
+</nav>
+
+<main class="container">
+
+  <section style="padding-bottom:1rem;">
+    <p class="eyebrow">Veille technologique</p>
+    <h1 class="page-title">Cybersécurité &<br><span class="accent-line">monde connecté</span></h1>
+    <p class="page-subtitle">
+      Ma veille couvre deux domaines du quotidien — sport connecté et jeux vidéo — tous deux
+      confrontés aux mêmes enjeux que mon domaine SISR : protection des données personnelles,
+      sécurisation des infrastructures, gestion des accès et continuité de service.
+    </p>
+  </section>
+
+  <hr class="divider" />
+
+  <section>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Sources d'information</h3>
+        <div style="margin-top:10px;">
+          <span class="tag">Leto Legal</span>
+          <span class="tag">Orange Cyberdefense</span>
+          <span class="tag">Generation-NT</span>
+          <span class="tag">ANSSI</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Mode de diffusion</h3>
+        <p>Veille hebdomadaire via agrégateur RSS (Feedly), alertes Google sur les mots-clés
+        <em>fuite données fitness</em>, <em>DDoS gaming</em>, <em>RGPD sécurité</em>.
+        Alertes e-mail ANSSI activées.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section>
+    <p class="eyebrow" style="margin-bottom:1rem;">Articles sélectionnés</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterArticles('all',this)">Tous</button>
+      <button class="filter-btn" onclick="filterTheme('sport',this)">💪 Musculation</button>
+      <button class="filter-btn" onclick="filterTheme('gaming',this)">🎮 Jeux vidéo</button>
+      <button class="filter-btn" onclick="filterArticles('5',this)">Note 5/5</button>
+      <button class="filter-btn" onclick="filterArticles('4',this)">Note 4/5</button>
+    </div>
+
+    <!-- ======== MUSCULATION ======== -->
+    <p class="theme-section-title">💪 Sécurité des données dans le sport connecté</p>
+
+    <div class="veille-card" data-note="5" data-theme="sport">
+      <div class="veille-header">
+        <div>
+          <span class="theme-badge theme-sport">Musculation</span>
+          <h3>Basic-Fit : fuite de données d'1 million de membres en Europe — IBAN exposés</h3>
+          <p class="veille-meta">Leto Legal · Avril 2026 ·
+            <a href="https://www.leto.legal/news/basic-fit-fuite-donnees-bancaires-million-membres-rgpd-2026"
+               target="_blank" style="color:#185FA5;">leto.legal</a>
+          </p>
+        </div>
+        <span class="note-pill">5 / 5</span>
+      </div>
+      <p>Le 13 avril 2026, Basic-Fit a notifié une violation de données touchant environ un million d'abonnés dans six pays de l'UE. Les données exfiltrées incluent noms, dates de naissance, e-mails, numéros de téléphone et coordonnées bancaires (IBAN). L'article soulève un problème architectural majeur : pourquoi un système de gestion des visites avait-il accès aux IBAN ? Le principe de minimisation des données (article 5 du RGPD) aurait dû empêcher ce couplage. La notification aux autorités a respecté le délai de 72h imposé par l'article 33 du RGPD.</p>
+      <p class="justif">Sélectionné car il illustre directement les compétences SISR : surveillance des systèmes, gestion des droits d'accès, segmentation des bases de données et conformité RGPD. La sécurisation MySQL que j'ai pratiquée en stage est exactement le type de mesure qui aurait pu limiter cette fuite.</p>
+    </div>
+
+    <div class="veille-card" data-note="4" data-theme="sport">
+      <div class="veille-header">
+        <div>
+          <span class="theme-badge theme-sport">Musculation</span>
+          <h3>Applications fitness : données biométriques, RGPD et obligations de sécurité</h3>
+          <p class="veille-meta">Actus Juridiques · Décembre 2024 ·
+            <a href="https://www.saout-avocat.fr/la-protection-des-droits-des-utilisateurs-dapplications-de-fitness/"
+               target="_blank" style="color:#185FA5;">saout-avocat.fr</a>
+          </p>
+        </div>
+        <span class="note-pill">4 / 5</span>
+      </div>
+      <p>Les applications de fitness collectent des données sensibles : rythme cardiaque, géolocalisation, habitudes alimentaires, cycles de sommeil. Le RGPD impose le chiffrement, l'authentification à deux facteurs et des audits de sécurité réguliers. En 2018, MyFitnessPal a subi une attaque exposant 150 millions d'utilisateurs. Les développeurs doivent appliquer le principe de privacy by design et notifier la CNIL en cas de violation. Les sanctions peuvent atteindre 20 millions d'euros ou 4 % du chiffre d'affaires mondial.</p>
+      <p class="justif">Sélectionné car il relie la sécurité technique (chiffrement, contrôle d'accès) au cadre juridique (RGPD, CNIL). La sécurisation des bases de données MySQL que j'ai pratiquée en stage — droits, chiffrement, sauvegardes — est exactement ce que cet article recommande pour protéger les données de santé.</p>
+    </div>
+
+    <!-- ======== JEUX VIDEO ======== -->
+    <p class="theme-section-title">🎮 Cybersécurité des infrastructures de jeux en ligne</p>
+
+    <div class="veille-card" data-note="5" data-theme="gaming">
+      <div class="veille-header">
+        <div>
+          <span class="theme-badge theme-gaming">Jeux vidéo</span>
+          <h3>Steam, Xbox et PlayStation paralysés par une attaque DDoS massive via le botnet Aisuru</h3>
+          <p class="veille-meta">Generation-NT · Octobre 2025 ·
+            <a href="https://www.generation-nt.com/actualites/steam-panne-mondiale-ddos-valve-maintenance-2063842"
+               target="_blank" style="color:#185FA5;">generation-nt.com</a>
+          </p>
+        </div>
+        <span class="note-pill">5 / 5</span>
+      </div>
+      <p>Le 7 octobre 2025, Steam, Xbox et PlayStation ont été simultanément victimes d'une panne mondiale causée par une attaque DDoS coordonnée. Des millions de joueurs se sont retrouvés sans accès pendant plus d'une heure. Des experts évoquent le botnet Aisuru, l'un des plus dangereux en circulation. Cet incident soulève des questions sur la robustesse des infrastructures centralisées : une seule attaque a suffi à paralyser trois plateformes majeures et des milliers de studios de développement qui en dépendent.</p>
+      <p class="justif">Sélectionné car les attaques DDoS sur des infrastructures réseau à grande échelle sont directement liées à mes compétences SISR : gestion de la QoS, configuration des pare-feux. C'est exactement le type d'incident que je dois savoir anticiper et gérer en entreprise.</p>
+    </div>
+
+    <div class="veille-card" data-note="5" data-theme="gaming">
+      <div class="veille-header">
+        <div>
+          <span class="theme-badge theme-gaming">Jeux vidéo</span>
+          <h3>Gaming et cybersécurité : DDoS, phishing, ransomware — le secteur du jeu vidéo sous attaque en 2025</h3>
+          <p class="veille-meta">Orange Cyberdefense · Février 2026 ·
+            <a href="https://www.orangecyberdefense.com/fr/insights/blog/cybersecurite-et-jeux-video-quand-le-gaming-attire-les-cybercriminels"
+               target="_blank" style="color:#185FA5;">orangecyberdefense.com</a>
+          </p>
+        </div>
+        <span class="note-pill">5 / 5</span>
+      </div>
+      <p>Le marché du jeu vidéo atteint 189 milliards de dollars en 2025, ce qui attire massivement les cybercriminels. Attaques DDoS ciblant les pics d'activité (sorties de jeux, événements esport), failles d'exécution de code à distance dans les launchers, vol de comptes et objets virtuels. En décembre 2024, Dofus a subi une panne prolongée par DDoS. En juillet 2025, un éditeur majeur a suspendu la version PC d'un titre suite à une intrusion exploitant une faille critique.</p>
+      <p class="justif">Sélectionné car Orange Cyberdefense est une référence sérieuse du secteur. L'article recouvre plusieurs thèmes de ma formation : DDoS, gestion des vulnérabilités, sécurité des serveurs Linux, pare-feux — compétences que j'ai mobilisées chez ZHF.A et Dilaw.B.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 Yassine Benzhra — Portfolio E5 BTS SIO SISR</span>
+  <span>EPSI Paris</span>
+</footer>
+
+<script>
+function filterArticles(note, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.veille-card').forEach(card => {
+    card.style.display = (note === 'all' || card.dataset.note === note) ? 'block' : 'none';
+  });
+}
+
+function filterTheme(theme, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.veille-card').forEach(card => {
+    card.style.display = (card.dataset.theme === theme) ? 'block' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>
